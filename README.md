@@ -246,3 +246,18 @@ to the named directory:
 - `HOWLCREATE_SANDBOX_ROOTS` can restrict roots to an allowlist.
 
 Materialization runs no subprocess, no git and no network.
+
+## Canonical Roadmap
+
+HowlCreate's planning roadmap (`p1` to `p3`, originally tracked in `ROADMAP.md`)
+is archived and managed canonically in `howl-workspace` (`projects/howlcreate/`)
+using `.howlproject` (`howlcreate`). Operators and planning consumers inspect
+the current plan and preserved historical roadmap via standalone `howlproject`:
+
+```sh
+howlproject export --workspace /path/to/howl-workspace --revision PUBLISHED_COMMIT --project howlcreate --include-history
+```
+
+If an operator needs to roll back the cutover, remove `.howlproject` and restore
+`ROADMAP.md` from commit `adcb760df9397bda1f18b830a48a8fd075bccbe3` in a forward
+commit before rolling back `howl-workspace` with `publish --rollback-import howlcreate`.

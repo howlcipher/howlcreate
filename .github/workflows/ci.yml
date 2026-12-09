@@ -42,6 +42,11 @@ jobs:
       - name: Verify package CLI entrypoint
         run: howlcreate --help
 
+      - name: Verify canonical placement marker
+        run: |
+          test "$(cat .howlproject)" = "howlcreate"
+          test ! -e ROADMAP.md
+
       - name: Compile verification
         run: python -m compileall src/ tests/
 

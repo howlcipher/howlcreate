@@ -1,5 +1,9 @@
 # Change log
 
+## Unreleased
+
+* Activate canonical `.howlproject` marker (`howlcreate`), archive and retire `ROADMAP.md` into `howl-workspace` (`sections` profile), and verify CI placement guards.
+
 ## 0.2.1
 
 Provider output is redacted with howl-provider-core 0.2.0's shared rules
